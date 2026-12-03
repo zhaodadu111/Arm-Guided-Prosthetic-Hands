@@ -1,4 +1,4 @@
-# Aligning Arm-Guided Prosthetic Hands with Latent Human Intent through Uncertainty-Aware Semantic Reasoning
+# Arm-Guided Prosthetic Hands
 
 Research project page for Zhaoda Du, Michael Bowman, and Xiaoli Zhang.
 
