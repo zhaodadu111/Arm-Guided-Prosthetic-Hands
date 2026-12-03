@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="How can an arm-guided prosthetic hand decide when to release? Explore the problem, framework, and six experimental tasks.">
+  <title>Arm-Guided Prosthetic Hands | Research Project</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/lucide.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#abstract">Skip to abstract</a>
+  <header class="mast"><div class="wrap mast-in">
+    <a class="brand" href="#top"><i data-lucide="fingerprint"></i> Prosthetic Control</a>
+    <nav aria-label="Sections"><a href="#abstract">Abstract</a><a href="#demonstrations">Video</a><a href="#framework">Method</a><a href="#results">Results</a></nav>
+  </div></header>
+  <main id="top">
+    <section class="opening wrap" id="problem" aria-labelledby="title">
+      <div class="cover-copy">
+        <div class="kicker">Semi-autonomous prosthetics</div>
+        <h1 id="title">Aligning Arm-Guided Prosthetic Hands with <em>Latent Human Intent</em> through Uncertainty-Aware Semantic Reasoning</h1>
+        <p class="deck">The user guides the arm. When should the prosthetic hand release its grasp?</p>
+        <div class="byline"><div><span>Zhaoda Du<sup>1</sup></span><span>Michael Bowman<sup>2</sup></span><span>Xiaoli Zhang<sup>1</sup></span></div>
+          <p><sup>1</sup> Colorado School of Mines <span class="slash">/</span> <sup>2</sup> University of Pennsylvania</p></div>
+        <div class="paper-links" id="paper">
+          <a class="watch" href="#demonstrations"><i data-lucide="play" aria-hidden="true"></i> Watch demo</a>
+          <a href="https://arxiv.org/abs/2612.02685">Paper on arXiv</a>
+          <a href="https://arxiv.org/pdf/2612.02685">PDF</a>
+        </div>
+      </div>
+      <figure class="problem-figure" aria-labelledby="release-question">
+        <div class="figbar"><span class="kicker">Fig. 1</span><a class="figure-link" href="assets/figure-1.png" target="_blank" rel="noopener"><i data-lucide="maximize-2" aria-hidden="true"></i> Full figure</a></div>
+      <table class="decisions" aria-labelledby="release-question">
+        <colgroup><col class="method-col"><col span="3"></colgroup>
+        <thead><tr><td></td>
+          <th scope="col"><img src="assets/scene-placement.webp" width="542" height="496" alt="The hand holds the orange cup near the tabletop.">Place on table</th>
+          <th scope="col"><img src="assets/scene-nesting.webp" width="542" height="496" alt="The hand holds the orange cup above a blue cup.">Nest into cup</th>
+          <th scope="col"><img src="assets/scene-pouring.webp" width="542" height="496" alt="Water is poured into the held orange cup near the tabletop.">Pour water</th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">Proximity rule</th>
+            <td><span class="verdict"><span class="mark" role="img" aria-label="Correct">&#10003;</span> Release</span></td>
+            <td><span class="verdict wrong"><span class="mark" role="img" aria-label="Incorrect">&#10005;</span> Keep holding</span></td>
+            <td><span class="verdict wrong"><span class="mark" role="img" aria-label="Incorrect">&#10005;</span> Release</span></td>
+          </tr>
+          <tr><th scope="row">Task-aware</th>
+            <td><span class="verdict"><span class="mark" role="img" aria-label="Correct">&#10003;</span> Release</span></td>
+            <td><span class="verdict"><span class="mark" role="img" aria-label="Correct">&#10003;</span> Release</span></td>
+            <td><span class="verdict"><span class="mark" role="img" aria-label="Correct">&#10003;</span> Keep holding</span></td>
+          </tr>
+        </tbody>
+      </table>
+        <figcaption id="release-question">The same cup, different intentions: release it during placement or nesting, but keep holding it while water is poured.</figcaption>
+      </figure>
+    </section>
+    <section class="abstract wrap" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <div class="abstract-copy">
+        <p>Vision-based semi-autonomous prosthetic hands aim to reduce the user's control burden by managing grasp and release while the user guides the arm. However, existing controllers rely on proximity cues or learned motion patterns that may not capture the semantic context of the interaction, leading to wrong decisions misaligned with the user's intent in various tasks of real world. Precise manipulation alignment requires the prosthetic hand to make decisions using both task semantics and the user's arm motion. Vision-language models (VLMs) offer semantic understanding of human-object interactions, but translating this understanding into reliable hand-state transitions remains underexplored.</p>
+        <p>We propose a semantic- and uncertainty-aware framework for arm-guided prosthetic control that infers the user's intent from egocentric visual history. The framework stabilizes VLM predictions through Uncertainty-aware Temporal Regularization. A separate VLM serves as an external uncertainty estimator: it assesses whether the learned temporal prior applies to the ongoing human-object interaction, and its output determines the strength of regularization. Under high uncertainty, the framework also triggers a Context-Aware Release Safety Filter to assess whether the hand can open without causing an unintended drop.</p>
+        <p>We compared five control methods in 900 trials across six manipulation tasks. On seen tasks, task-averaged first-attempt success was 91.4% for our framework, 56.1% for the imitation learning baseline, and 74.2% for Pure VLM. On unseen tasks, the corresponding rates were 84.6%, 2.6%, and 50.0%.</p>
+      </div>
+    </section>
+    <section class="trials" id="demonstrations"><div class="wrap">
+      <div class="title-row"><div><div class="kicker"><span class="rule"></span> Recorded trials</div><h2>Release or keep holding?</h2></div><a class="textlink" href="#experiments"><i data-lucide="film"></i> Full experiment video</a></div>
+      <div class="duo">
+        <figure><video controls playsinline muted preload="none" poster="assets/trial-colored-nesting.webp" src="assets/trial-colored-nesting.mp4" aria-label="T5: nesting blue, orange, and purple cups"></video><figcaption><span class="pill unseen">Unseen</span><b>T5 &middot; New-color cup nesting</b><p>Release the blue cup into the orange cup, then nest the pair in the purple cup.</p></figcaption></figure>
+        <figure><video controls playsinline muted preload="none" poster="assets/trial-pouring.webp" src="assets/trial-pouring.mp4" aria-label="Successful recorded pouring trial"></video><figcaption><span class="pill unseen">Unseen</span><b>T6 &middot; Water pouring</b><p>Maintain the grasp while the cup receives water; release after placement.</p></figcaption></figure>
+      </div>
+    </div></section>
+    <section class="framework" id="framework"><div class="wrap">
+      <div class="figbar"><div class="kicker"><span class="tag">Fig. 2</span> The framework</div><a class="figure-link" href="assets/framework.pdf" target="_blank" rel="noopener"><i data-lucide="maximize-2"></i> Full figure</a></div>
+      <h2>From visual context to hand action</h2>
+      <a class="diagram" href="assets/framework.pdf" target="_blank" rel="noopener" aria-label="View the full-resolution framework diagram"><img loading="lazy" width="1800" src="assets/framework.webp" alt="Framework diagram showing semantic intent anticipation, uncertainty-aware temporal regularization, and context-aware release safety filtering."></a>
+      <div class="modules"><div><h3>Anticipate intent</h3><p>A fine-tuned vision-language model uses recent egocentric frames and the last hand command to predict the intended state.</p></div><div><h3>Weight the temporal prior</h3><p>A separate model assesses whether learned timing fits the current interaction. Greater uncertainty means less reliance on the prior.</p></div><div><h3>Check before release</h3><p>Under high uncertainty, a grasp-to-release request triggers a safety filter that checks whether opening the hand risks a drop.</p></div></div>
+    </div></section>
+    <section class="experiments wrap" id="experiments">
+      <div class="kicker"><span class="rule"></span> Experiments</div><h2>Six tasks, side by side</h2>
+      <p class="introcopy">The full video compares our controller with the imitation-learning baseline and three ablation variants.</p>
+      <div class="cinema"><video controls playsinline preload="metadata" poster="assets/experiments.webp" id="film" src="assets/experiments.mp4" aria-label="Full supplementary video, 3 minutes 26 seconds"></video><aside><div class="chapter-head">Chapters <span>03:26</span></div><div id="chapters"></div></aside></div>
+      <div class="results" id="results"><div><div class="kicker">Results</div><h3>First-attempt success</h3><p>Task-averaged rates across two seen and four unseen conditions.</p></div>
+      <table><thead><tr><th scope="col">Method</th><th scope="col">Seen</th><th scope="col">Unseen</th></tr></thead><tbody><tr class="ours"><th scope="row">Full framework</th><td>91.4%</td><td>84.6%</td></tr><tr><th scope="row">Pure VLM</th><td>74.2%</td><td>50.0%</td></tr><tr><th scope="row">Imitation learning (ACT)</th><td>56.1%</td><td>2.6%</td></tr></tbody></table></div>
+    </section>
+  </main>
+</body></html>
